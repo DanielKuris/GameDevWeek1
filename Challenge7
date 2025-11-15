@@ -1,0 +1,59 @@
+using System.CodeDom.Compiler;
+using System.Collections.Generic;
+using System.Collections;
+using System.ComponentModel;
+using System.Diagnostics.CodeAnalysis;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Runtime.Serialization;
+using System.Text.RegularExpressions;
+using System.Text;
+using System;
+
+class Result
+{
+
+    /*
+     * Complete the 'miniMaxSum' function below.
+     *
+     * The function accepts INTEGER_ARRAY arr as parameter.
+     */
+
+    public static void miniMaxSum(List<int> arr)
+    {
+        long minsum = 0;
+        long maxsum =0;
+        for(int i=0; i<arr.Count; i++){
+            long currentsum = 0;
+            for(int j=0; j<arr.Count; j++)
+                if(j!=i)
+                    currentsum+= arr[j];
+            if(i==0){
+                minsum = currentsum;
+                maxsum = currentsum;
+            }
+            if(currentsum > maxsum)
+                maxsum = currentsum;
+         
+            if(currentsum < minsum)
+                minsum = currentsum;
+        }
+        Console.Write(minsum + " ");
+        Console.Write(maxsum);
+
+    }
+
+}
+
+class Solution
+{
+    public static void Main(string[] args)
+    {
+
+        List<int> arr = Console.ReadLine().TrimEnd().Split(' ').ToList().Select(arrTemp => Convert.ToInt32(arrTemp)).ToList();
+
+        Result.miniMaxSum(arr);
+    }
+}
